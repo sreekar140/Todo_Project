@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Document</title>
+</head>
+<body style="background: black" >
+<div class="container mt-5">
+    <div class="col-md-12">
+        <h1 style="color: white">Sreekar's Todo List</h1>
+        <div class="d-flex justify-content-end">
+            <input type="submit" value="Log Out" class="btn btn-primary mt-2">
+        </div>
+    <form method="post" class="d-flex align-items-center mt-3">
+        {% csrf_token %}
+        <div class="flex-grow-1 me-2 mt-2">
+               {{ data.message}}
+</div>
+        <input type="submit" value="add" class="btn btn-success mt-2">
+    </form>
+   <div class="mt-4">
+       {% for todo in todos %}
+       <div class="d-flex align-items-center mt-3">
+            <div class="form-control flex-grow-1 me-2 mt-2 " style="background: white;">
+                {{ todo.message }}
+            </div>
+       <a href="{% url 'delete' todo.id%}" class="btn btn-danger mt-2">completed</a>
+           </div>
+       {% endfor %}
+   </div>
+    </div>
+</div>
+</body>
+</html>
